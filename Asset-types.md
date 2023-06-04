@@ -14,6 +14,7 @@
 # pixelshader
 # vertexdecl
 # techset
+  test
 # image
 # sound
 # soundsubmix
