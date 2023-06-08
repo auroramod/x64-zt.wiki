@@ -33,16 +33,31 @@ Before starting make sure that the conversion from the game you want to port fro
 
     Once this command is done your map should be ready! Simply type `map <map name>` in the game's console and check if everything works fine.
     ### Extra steps
-    * If you're porting to a singleplayer game you must also create a GSC file for your map, this will be a script that will be executed once the map starts.  
+    * For the map to look correct you must also create a GSC file for your map, this will be a script that will be executed once the map starts. This script differs on multiplayer & singleplayer. 
+      * Multiplayer: 
+
+        ```gsc
+        main()
+        {
+            maps\createfx\mapname_fx::main();
+            maps\mp\mapname_fx::main();
+            maps\mp\_load::main();
+            maps\mp\_compass::setupminimap("compass_map_mapname");
+        }
+        ``` 
+
+      * Singleplayer:  
+
         Here is a sample script (`mapname` should be replaced with the actual map's name).  
         `maps/mapname.gsc`:
 
-        ```
+        ```gsc
         main()
         {
             maps\createfx\mapname_fx::main(); // only if this script exists
             maps\mapname_fx::main(); // only if this script exists
             maps\_load::main();
+            maps\_compass::setupminimap("compass_map_mapname");
         }
         ```
 
@@ -54,7 +69,7 @@ Before starting make sure that the conversion from the game you want to port fro
         ```
 
         Finally rebuild the map as stated in the previous steps.
-
+  
 ## Troubleshooting
 * There might be cases in which you are missing some assets that are required by the map, zonetool will include this in its log but it is also noticeable in-game:
     * Red images: this means you are missing images, you should dump the source game's common fastfile (most of the time it is called `common_mp` for multiplayer and `common` for singleplayer), example:
