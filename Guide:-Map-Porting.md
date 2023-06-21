@@ -78,6 +78,8 @@ Before starting make sure that the conversion from the game you want to port fro
         dumpzone <target game> common_mp
         ```
 
+        Note that a "patch" version of the common fastfile always exists (ex. `patch_common_mp`), so the assets could also be there.
+
         You should then move this folder from `dump/` into a folder called `zonetool_paths` in your target game's root directory. Zonetool will look for assets in any folder inside `zonetool_paths`. Alternatively you can copy the contents of the dumped folder into the map's zonetool folder, but this is not advised as it will take a long time.
     * "REF" red models: this means you are missing models, the fix is the same as with images
 * All the map's textures are black/gray/white/red: this probably means that zonetool failed to dump the streamed images, to check if this is the case see if the `streamed_images` folder contains and `.pixels` files, if not then something went wrong. Most likely zonetool was unable to find the source game's image files. This should not happen.
